@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#131314">
-<title>Rak Aplikasi</title>
+<title>Aplikasi Mod</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
 <style>
 :root{--bg:#131314;--ink:#e3e3e3;--muted:#c4c7c5;--chip:#1f2022;--line:#444746;--btn:#a8c7fa;--btnink:#062e6f;--pill:#0b57d0;--navpill:#004a77;--navink:#c2e7ff;--blue:#a8c7fa;--dim:.85;--blur:0px;color-scheme:dark}
@@ -34,28 +34,32 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 
 .car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 .slide{flex:none;width:calc(100% - 26px);scroll-snap-align:start}
-.ban{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1.92/1;min-height:190px;background:#1b3a8a center 20%/cover;display:flex;align-items:flex-end;padding:22px;cursor:pointer}
-.ban::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,40,120,0) 40%,rgba(0,60,160,.75))}
-.ban p{position:relative;margin:0;font-size:1.4rem;line-height:1.3;font-weight:500;max-width:14em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.ban{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:1.6/1;min-height:220px;background:#1b3a8a center 20%/cover;display:flex;align-items:flex-end;padding:24px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.ban::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08) 28%,rgba(6,18,58,.94))}
+.ban p{position:relative;margin:0;font-size:1.65rem;line-height:1.25;font-weight:600;max-width:12em;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.badge{position:absolute;left:18px;top:18px;z-index:1;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:500}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:16px}
+.dots i{width:7px;height:7px;border-radius:4px;background:#444746;transition:width .2s}
+.dots i.on{width:22px;background:var(--blue)}
 .ban .big{position:absolute;right:8%;top:50%;transform:translateY(-62%);font-size:5.5rem;font-weight:600;color:rgba(255,255,255,.88)}
 .feat{display:flex;align-items:center;gap:16px;margin:16px 0 0;cursor:pointer}
 .feat .t,.row .t{flex:1;min-width:0}
 .feat .t b,.row .t b{display:block;font-weight:400;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .feat .t small,.row .t small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ico{flex:none;width:84px;height:84px;border-radius:20px;display:grid;place-items:center;font:600 2rem "Google Sans",Roboto,sans-serif;color:#fff}
-.row .ico{width:60px;height:60px;border-radius:15px;font-size:1.5rem}
+.ico{flex:none;width:84px;height:84px;border-radius:26%;display:grid;place-items:center;font:600 2rem "Google Sans",Roboto,sans-serif;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -6px 12px rgba(0,0,0,.18),0 6px 16px rgba(0,0,0,.4)}
+.row .ico{width:60px;height:60px;font-size:1.5rem}
 .go{flex:none;background:var(--btn);color:var(--btnink);border-radius:999px;height:48px;padding:0 30px;font-weight:500;font-size:1.05rem}
 
 .sec{display:flex;align-items:center;gap:8px;margin:34px 0 14px}
 .sec h3{margin:0;flex:1;font-size:1.4rem;font-weight:400}
 .circ{width:48px;height:48px;border-radius:50%;background:#2a2b2d;display:grid;place-items:center}
 .rail{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
-.tile{flex:none;width:112px;text-align:left}
-.tile .ico{width:112px;height:112px;border-radius:26px;font-size:2.6rem}
+.tile{flex:none;width:144px;text-align:left;background:#1b1c1e;border-radius:28px;padding:12px}
+.tile .ico{width:100%;height:auto;aspect-ratio:1;font-size:2.8rem}
 .tile b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:10px;font-weight:400;font-size:.95rem;color:var(--muted);line-height:1.3}
 .tile em{display:inline-block;margin-top:6px;font-style:normal;font-size:.85rem;background:#2a2b2d;border-radius:8px;padding:2px 10px}
-.rows{display:flex;flex-direction:column;gap:4px}
-.row{display:flex;align-items:center;gap:16px;padding:10px 0;cursor:pointer}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px;cursor:pointer;background:#1b1c1e;border-radius:26px}
 .row .go{height:40px;padding:0 22px;font-size:.95rem}
 .search{width:100%;background:var(--chip);border:0;color:var(--ink);border-radius:999px;height:56px;padding:0 24px;font:inherit;margin-bottom:12px}
 .state{background:var(--chip);border-radius:24px;padding:26px;text-align:center;color:var(--muted)}
@@ -118,6 +122,61 @@ a.install{display:flex;align-items:center;justify-content:center;gap:10px;text-d
 .slot .acts .btn2{height:40px;padding:0 18px}
 .lbl{display:block;margin:18px 0 6px;color:var(--muted);font-size:.95rem}
 input[type=range]{width:100%;accent-color:var(--blue)}
+.sbar{display:flex;align-items:center;gap:4px;height:64px;margin:0 -16px;padding:0 8px;border-bottom:1px solid var(--line)}
+.sbar input{flex:1;min-width:0;height:100%;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:1.35rem;padding:0 8px;-webkit-appearance:none;appearance:none}
+.sbar input::-webkit-search-cancel-button{display:none}
+.fcard{margin-top:24px}
+.fhead{display:flex;align-items:center;gap:16px}
+.fhead .ico{width:104px;height:104px;font-size:2.6rem}
+.fhead .t{flex:1;min-width:0}
+.fhead .t b{display:block;font-size:1.3rem;font-weight:400;line-height:1.25}
+.fhead .t small{color:var(--muted);font-size:1rem}
+.fdesc{color:var(--muted);font-size:1.05rem;margin:16px 0 0;white-space:pre-line}
+.shead{font-size:1.4rem;font-weight:400;margin:34px 0 8px}
+.srow{padding:12px 0}
+.srow .main{display:flex;align-items:center;gap:16px;cursor:pointer}
+.srow .ico{width:72px;height:72px;font-size:1.8rem}
+.srow .t{flex:1;min-width:0}
+.srow .t b{display:block;font-weight:400;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .t small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mchips{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.mchip{background:#242527;border-radius:10px;padding:3px 10px;font-size:.9rem;color:var(--muted)}
+.chev{width:48px;height:48px;border-radius:50%;background:#2a2b2d;display:grid;place-items:center;flex:none}
+.chev svg{transition:transform .2s}
+.chev[aria-expanded=true] svg{transform:rotate(180deg)}
+.sx{margin:10px 0 0 88px;color:var(--muted)}
+.sx .go{margin-top:12px;height:44px}
+.ico{overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover;display:block}
+.fld{margin:0 0 20px}
+.fld>label{display:block;color:var(--muted);font-size:.95rem;margin:0 0 8px}
+.fld input[type=text],.fld textarea,.tok{width:100%;background:var(--chip);border:1px solid transparent;color:var(--ink);border-radius:16px;padding:14px 16px;font:inherit}
+.fld textarea{min-height:120px;resize:vertical}
+.fld input:focus,.fld textarea:focus,.tok:focus{border-color:var(--blue);outline:none}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;height:48px;border-radius:999px;background:var(--chip)}
+.seg button[aria-pressed=true]{background:#2b3d5c;color:#d3e3fd}
+.iconrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.iprev{width:72px;height:72px;border-radius:26%;background:#2a2b2d center/cover;display:grid;place-items:center;font-size:2rem;flex:none}
+.fld .emo{width:96px}
+.sted{display:flex;gap:12px;overflow-x:auto;padding:8px 6px 8px 0}
+.stth{position:relative;flex:none;width:84px;height:148px;border-radius:12px;background:#2a2b2d center/cover}
+.stth button{position:absolute;top:-6px;right:-6px;width:28px;height:28px;border-radius:50%;background:#ff6b6b;color:#fff;font-size:1.1rem;line-height:1}
+.stadd{flex:none;width:84px;height:148px;border-radius:12px;border:2px dashed var(--line);color:var(--muted);font-size:2rem;background:none}
+.status{min-height:1.4em;margin:12px 0;color:var(--muted)}
+.status.err{color:#ffb4ab}
+.status.ok{color:#8fe3a3}
+.mgr{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.mgr .ico{width:52px;height:52px;font-size:1.3rem}
+.mgr .t{flex:1;min-width:120px}
+.mgr .t b{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mgr .t small{color:var(--muted)}
+.mgr .btn2{height:38px;padding:0 16px}
+.mgr .del{background:#3a2323;color:#ffb4ab}
+.steps{color:var(--muted);padding-left:20px;line-height:1.6}
+.steps a,.mlink{color:var(--blue)}
+.mlink{display:block;margin-top:22px}
+button:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -144,6 +203,8 @@ const CONFIG = { repo: "", folder: "apps", wallpaper: "wallpaper.jpg", author: "
 
 const $ = id => document.getElementById(id);
 const I = {
+  mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  chev:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
   back:'<svg viewBox="0 0 24 24"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>',
   more:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
   arrow:'<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -160,7 +221,7 @@ const I = {
   gem:'<svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M6 3h12l4 6-10 12L2 9z" fill="#34a853" stroke="none"/><path d="M12 3l4 6-4 12-4-12z" fill="#fbbc04" stroke="none"/></svg>',
   logo:'<svg class="gplay" viewBox="0 0 24 24" stroke="none"><defs><linearGradient id="bagg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ab8ff"/><stop offset="1" stop-color="#4a74f0"/></linearGradient></defs><path d="M9 9V7.5a3 3 0 0 1 6 0V9" fill="none" stroke="#c2d6ff" stroke-width="1.9" stroke-linecap="round"/><path d="M4.6 8.2h14.8l1.2 11a2 2 0 0 1-2 2.2H5.4a2 2 0 0 1-2-2.2z" fill="url(#bagg)"/><circle cx="9" cy="11.6" r="1.1" fill="#eaf1ff"/><circle cx="15" cy="11.6" r="1.1" fill="#eaf1ff"/></svg>'
 };
-let apps = [], view = "home", filter = "all", loaded = false, stateMsg = null, curApp = null, repoName = "";
+let form = null, repoFull = "", defBranch = "main", apps = [], view = "home", filter = "all", loaded = false, stateMsg = null, curApp = null, repoName = "";
 
 /* ---------- gambar (tiap tempat punya gambar sendiri) ---------- */
 const LS = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v);return true}catch(e){return false} }, del(k){ try{localStorage.removeItem(k)}catch(e){} } };
@@ -204,9 +265,9 @@ const grad = n => { const h = hue(n); return `linear-gradient(135deg,hsl(${h} 65
 async function load(){
   const repo = detectRepo();
   if (!repo){ stateMsg = ["Alamat repositori belum terdeteksi", `Buka halaman ini lewat <code>nama.github.io</code>. Untuk domain sendiri, isi <code>repo</code> di bagian CONFIG pada <code>index.html</code>, contoh <code>"budi/aplikasi-saya"</code>.`]; loaded = true; return route(); }
-  let branch = "main";
+  let branch = "main"; repoFull = repo;
   try{ const ri = await fetch(`https://api.github.com/repos/${repo}`); if (ri.ok) branch = (await ri.json()).default_branch || "main"; }catch(e){}
-  addHref = `https://github.com/${repo}/upload/${branch}/${CONFIG.folder}`;
+  defBranch = branch; addHref = `https://github.com/${repo}/upload/${branch}/${CONFIG.folder}`;
   const key = "apps:"+repo; let items = null;
   try{ const c = JSON.parse(sessionStorage.getItem(key)||"null"); if (c && Date.now()-c.t<60000) items = c.v; }catch(e){}
   if (!items){
@@ -221,7 +282,7 @@ async function load(){
     const dir = i.type === "dir", html = /\.html?$/i.test(i.name);
     const m = dir ? await loadMeta(i.name) : {};
     return { id:i.name, name:m.name||pretty(i.name), desc:m.description||(dir||html?"Aplikasi web":"Berkas"), about:m.about||m.description||"", author:m.author||CONFIG.author,
-      icon:m.icon||"", shots:m.screenshots||[], kind:(dir||html)?"Aplikasi":"Berkas", size:dir?0:i.size,
+      icon:m.icon||"", iconImage:m.iconImage||"", price:m.price||"Gratis", rev:m.rev||0, dir:dir, meta:m, shots:m.screenshots||[], kind:(dir||html)?"Aplikasi":"Berkas", size:dir?0:i.size,
       url:`${CONFIG.folder}/${encodeURIComponent(i.name)}${dir?"/":""}` };
   }));
   apps.sort((a,b)=>a.name.localeCompare(b.name,"id"));
@@ -231,7 +292,7 @@ async function load(){
 
 /* ---------- helpers ---------- */
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text!==undefined) e.textContent = text; return e; }
-function ico(a){ const d = el("div","ico", a.icon || a.name.charAt(0).toUpperCase()); d.style.background = grad(a.name); return d; }
+function ico(a){ const d = el("div","ico"); d.style.background = grad(a.name); if (a.iconImage){ const im = el("img"); im.alt = ""; im.src = a.url+a.iconImage+"?v="+a.rev; d.appendChild(im); } else d.textContent = a.icon || a.name.charAt(0).toUpperCase(); return d; }
 const goDetail = a => { location.hash = encodeURIComponent(a.id); };
 const runApp = a => { if (a.kind==="Berkas") window.open(a.url,"_blank","noopener"); else location.hash = encodeURIComponent(a.id)+"!run"; };
 function btn(label, cls, fn){ const b = el("button", cls, label); b.type="button"; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
@@ -243,16 +304,18 @@ function topbar(){
 function row(a){
   const r = el("div","row"); r.onclick = () => goDetail(a);
   const t = el("div","t"); t.append(el("b","",a.name), el("small","",a.desc));
-  r.append(ico(a), t, btn("Buka","go",()=>runApp(a))); return r;
+  r.append(ico(a), t, btn("Install","go",()=>runApp(a))); return r;
 }
 
 /* ---------- render ---------- */
 function render(){
   const root = $("app"); root.textContent = "";
   ["Home","Apps","Search","You"].forEach(k => $("n"+k).removeAttribute("aria-current"));
-  const active = {home:"Home",apps:"Apps",search:"Search",you:"You"}[view]; if (active) $("n"+active).setAttribute("aria-current","page");
+  const active = {home:"Home",apps:"Apps",search:"Search",you:"You",form:"You"}[view]; if (active) $("n"+active).setAttribute("aria-current","page");
   if (curApp) return renderDetail(root, curApp);
+  if (view === "form") return renderForm(root);
   if (view === "you") return renderYou(root);
+  if (view === "search" && loaded && !stateMsg) return renderSearch(root);
   root.appendChild(topbar());
   if (!loaded){ root.appendChild(el("div","state","Memuat…")); return; }
   if (stateMsg){ const s = el("div","state"); s.innerHTML = `<h2>${stateMsg[0]}</h2><div>${stateMsg[1]}</div>`; root.appendChild(s); return; }
@@ -274,14 +337,21 @@ function renderHome(root){
   list.slice(0,5).forEach((a,i) => {
     const s = el("div","slide"), b = el("div","ban");
     if (i===0) b.style.backgroundImage = `url("${imgUrl("banner")}")`; else { b.style.background = grad(a.name); b.appendChild(el("div","big",a.icon||a.name.charAt(0).toUpperCase())); }
-    b.appendChild(el("p","", a.desc && a.desc!=="Aplikasi web" && a.desc!=="Berkas" ? a.desc : "Buka "+a.name+" langsung di browser"));
+    b.appendChild(el("p","", a.desc && a.desc!=="Aplikasi web" && a.desc!=="Berkas" ? a.desc : "Install "+a.name+" langsung di browser"));
+    b.appendChild(el("span","badge", i===0 ? "Pilihan utama" : "Rekomendasi"));
     b.onclick = () => goDetail(a);
     const f = el("div","feat"); f.onclick = () => goDetail(a);
     const t = el("div","t"); t.append(el("b","",a.name), el("small","",a.author+" • "+a.kind));
-    f.append(ico(a), t, btn("Buka","go",()=>runApp(a)));
+    f.append(ico(a), t, btn("Install","go",()=>runApp(a)));
     s.append(b,f); car.appendChild(s);
   });
   root.appendChild(car);
+  const slides = car.children.length;
+  if (slides > 1){
+    const dots = el("div","dots"); for (let i=0;i<slides;i++) dots.appendChild(el("i", i===0?"on":""));
+    car.onscroll = () => { const w = car.firstChild.offsetWidth + 10, k = Math.min(slides-1, Math.round(car.scrollLeft/w)); [...dots.children].forEach((d,j)=>d.classList.toggle("on", j===k)); };
+    root.appendChild(dots);
+  }
 
   const s1 = el("div","sec"); s1.appendChild(el("h3","","Disarankan untuk Anda"));
   const mb = el("button","ib"); mb.innerHTML = I.more; mb.setAttribute("aria-label","Lainnya"); s1.appendChild(mb); root.appendChild(s1);
@@ -293,13 +363,57 @@ function renderHome(root){
   const ar = el("button","circ"); ar.innerHTML = I.arrow; ar.setAttribute("aria-label","Lihat semua"); ar.onclick = () => { view="apps"; render(); window.scrollTo(0,0); }; s2.appendChild(ar); root.appendChild(s2);
   const rows = el("div","rows"); list.forEach(a=>rows.appendChild(row(a))); root.appendChild(rows);
 }
+function shotsEl(a){
+  if (a.kind !== "Aplikasi") return null;
+  const sh = el("div","shots");
+  if (a.shots.length) a.shots.forEach(u => { const d = el("div","shot"), im = el("img"); im.loading="lazy"; im.alt="Cuplikan "+a.name; im.src = /^https?:/.test(u)||u.startsWith("/") ? u : a.url+u+"?v="+a.rev; d.appendChild(im); sh.appendChild(d); });
+  else { const d = el("div","shot"), f = el("iframe"); f.loading="lazy"; f.tabIndex=-1; f.title="Pratinjau "+a.name; f.src = a.url; d.appendChild(f); sh.appendChild(d); }
+  return sh;
+}
+function statEl(top, label, html){ const s = el("div","stat"), b = el("b"); if (html) b.innerHTML = top; else b.textContent = top; s.append(b, el("small","",label)); return s; }
+function srow(a){
+  const r = el("div","srow"), m = el("div","main"); m.onclick = () => goDetail(a);
+  const t = el("div","t"); t.append(el("b","",a.name), el("small","",a.author+" • "+a.kind));
+  const ch = el("div","mchips"); ch.appendChild(el("span","mchip",a.kind==="Aplikasi"?"Web":"Berkas")); if (a.size) ch.appendChild(el("span","mchip",fmt(a.size))); ch.appendChild(el("span","mchip",a.price)); t.appendChild(ch);
+  const cv = el("button","chev"); cv.innerHTML = I.chev; cv.setAttribute("aria-label","Detail singkat"); cv.setAttribute("aria-expanded","false");
+  m.append(ico(a), t, cv); r.appendChild(m);
+  let ex = null;
+  cv.onclick = e => { e.stopPropagation(); const open = cv.getAttribute("aria-expanded")==="true"; cv.setAttribute("aria-expanded", !open);
+    if (open){ ex.remove(); ex = null; } else { ex = el("div","sx"); ex.appendChild(el("div","", a.about || a.desc)); ex.appendChild(btn(a.kind==="Aplikasi"?"Install":"Unduh","go",()=>runApp(a))); r.appendChild(ex); } };
+  return r;
+}
 function renderSearch(root){
-  const q = el("input","search"); q.type="search"; q.placeholder="Cari aplikasi"; q.setAttribute("aria-label","Cari aplikasi"); q.value = window._q||"";
-  const rows = el("div","rows"); root.append(q, rows);
-  const draw = () => { rows.textContent = ""; window._q = q.value; const t = q.value.trim().toLowerCase();
-    const r = apps.filter(a => (a.name+" "+a.desc).toLowerCase().includes(t));
-    if (!r.length) rows.appendChild(el("div","state","Tidak ditemukan. Coba kata kunci lain.")); r.forEach(a=>rows.appendChild(row(a))); };
-  q.oninput = draw; draw();
+  const bar = el("div","sbar");
+  const bk = el("button","ib"); bk.innerHTML = I.back; bk.setAttribute("aria-label","Kembali"); bk.onclick = () => { window._q=""; view="home"; render(); window.scrollTo(0,0); };
+  const q = el("input"); q.type="search"; q.placeholder="Cari aplikasi"; q.setAttribute("aria-label","Cari aplikasi"); q.value = window._q||"";
+  const sb = el("button","ib"); sb.innerHTML = I.search; sb.setAttribute("aria-label","Cari"); sb.onclick = () => q.focus();
+  bar.append(bk, q, sb);
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR){ const mc = el("button","ib"); mc.innerHTML = I.mic; mc.setAttribute("aria-label","Cari dengan suara");
+    mc.onclick = () => { try{ const r = new SR(); r.lang = "id-ID"; r.onresult = e => { q.value = e.results[0][0].transcript; draw(); }; r.start(); }catch(e){} }; bar.appendChild(mc); }
+  const out = el("div"); root.append(bar, out);
+  function draw(){
+    out.textContent = ""; window._q = q.value; const t = q.value.trim().toLowerCase();
+    let list = t ? apps.filter(a => (a.name+" "+a.desc+" "+a.author).toLowerCase().includes(t)) : apps.slice();
+    if (t) list.sort((x,y) => (y.name.toLowerCase().startsWith(t)) - (x.name.toLowerCase().startsWith(t)));
+    if (!list.length){ const s = el("div","state","Tidak ditemukan. Coba kata kunci lain."); s.style.marginTop="20px"; out.appendChild(s); return; }
+    let rest = list;
+    if (t){
+      const a = list[0]; rest = list.slice(1);
+      const fc = el("div","fcard"), h = el("div","fhead"), x = el("div","t");
+      x.append(el("b","",a.name), el("small","",a.author)); x.style.cursor = "pointer"; x.onclick = () => goDetail(a);
+      const ic = ico(a); ic.style.cursor = "pointer"; ic.onclick = () => goDetail(a);
+      h.append(ic, x, btn(a.kind==="Aplikasi"?"Install":"Unduh","go",()=>runApp(a))); fc.appendChild(h);
+      const st = el("div","stats"); st.style.margin = "22px 0 18px";
+      st.append(statEl(a.kind==="Aplikasi"?"Web":"Berkas","Jenis"), statEl(a.price,"Harga"), a.size ? statEl(fmt(a.size),"Ukuran") : statEl("1 ketuk","Install"));
+      fc.appendChild(st);
+      const sh = shotsEl(a); if (sh) fc.appendChild(sh);
+      fc.appendChild(el("p","fdesc", a.about || a.desc));
+      out.appendChild(fc);
+    }
+    if (rest.length){ out.appendChild(el("h3","shead", t ? "Aplikasi lainnya" : "Semua aplikasi")); rest.forEach(a => out.appendChild(srow(a))); }
+  }
+  q.oninput = draw; draw(); if (!q.value) q.focus();
 }
 function renderDetail(root, a){
   const bar = el("div","top");
@@ -310,20 +424,20 @@ function renderDetail(root, a){
 
   const st = el("div","stats");
   const mk = (top, label, html) => { const s = el("div","stat"); const b = el("b"); if (html) b.innerHTML = top; else b.textContent = top; s.append(b, el("small","",label)); return s; };
-  st.append(mk(a.size ? fmt(a.size) : I.dl, a.size ? "Ukuran" : "Web", !a.size), mk("Gratis","Harga"), mk(a.kind==="Aplikasi"?"1 ketuk":"Unduh","Buka"));
+  st.append(mk(a.size ? fmt(a.size) : I.dl, a.size ? "Ukuran" : "Web", !a.size), mk(a.price,"Harga"), mk(a.kind==="Aplikasi"?"1 ketuk":"Unduh", a.kind==="Aplikasi"?"Install":"Berkas"));
   root.appendChild(st);
 
-  root.appendChild(btn(a.kind==="Aplikasi"?"Buka":"Buka berkas","install",()=>runApp(a)));
+  root.appendChild(btn(a.kind==="Aplikasi"?"Install":"Unduh","install",()=>runApp(a)));
   const n = el("div","note"); n.innerHTML = I.info; n.appendChild(el("span","", a.kind==="Aplikasi" ? "Aplikasi ini berjalan langsung di browser Anda, tanpa instal." : "Berkas ini akan dibuka di tab baru.")); root.appendChild(n);
 
   if (a.kind === "Aplikasi"){
     const sh = el("div","shots");
-    if (a.shots.length) a.shots.forEach(u => { const d = el("div","shot"), im = el("img"); im.loading="lazy"; im.alt="Cuplikan "+a.name; im.src = /^https?:/.test(u)||u.startsWith("/") ? u : a.url+u; d.appendChild(im); sh.appendChild(d); });
+    if (a.shots.length) a.shots.forEach(u => { const d = el("div","shot"), im = el("img"); im.loading="lazy"; im.alt="Cuplikan "+a.name; im.src = /^https?:/.test(u)||u.startsWith("/") ? u : a.url+u+"?v="+a.rev; d.appendChild(im); sh.appendChild(d); });
     else { const d = el("div","shot"), f = el("iframe"); f.loading="lazy"; f.tabIndex=-1; f.title="Pratinjau "+a.name; f.src = a.url; d.appendChild(f); sh.appendChild(d); }
     root.appendChild(sh);
   }
   const s = el("div","sec"); s.appendChild(el("h3","","Tentang aplikasi ini")); const ar = el("span","circ"); ar.innerHTML = I.arrow; s.appendChild(ar); root.appendChild(s);
-  root.appendChild(el("p","about", a.about || "Belum ada deskripsi. Tambahkan file app.json di folder aplikasi untuk mengisinya."));
+  root.appendChild(el("p","about", a.about || "Belum ada deskripsi aplikasi."));
 }
 
 function renderYou(root){
@@ -331,10 +445,9 @@ function renderYou(root){
   const prof = el("div","prof"), av = el("div","bigav"); av.style.backgroundImage = `url("${imgUrl("avatar")}")`;
   const pt = el("div"); pt.append(el("b","",CONFIG.author), el("small","", detectRepo() || "Repositori belum terdeteksi")); prof.append(av, pt); root.appendChild(prof);
 
-  if (addHref){
-    const a = el("a","install"); a.href = addHref; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = I.up + "<span>Tambah aplikasi</span>"; root.appendChild(a);
-    root.appendChild(el("p","hint","Pilih file atau folder aplikasi di halaman GitHub, ketuk Commit changes, tunggu 1–2 menit, lalu muat ulang halaman ini."));
-  } else root.appendChild(el("p","hint","Tombol unggah muncul setelah alamat repositori terdeteksi."));
+  ghSection(root);
+  if (addHref){ const l = el("a","mlink","Atau unggah manual lewat GitHub"); l.href = addHref; l.target = "_blank"; l.rel = "noopener"; root.appendChild(l); }
+
 
   const sec = el("div","sec"); sec.appendChild(el("h3","","Tampilan")); root.appendChild(sec);
   [["wall","Wallpaper","Latar belakang seluruh halaman"],["banner","Gambar banner","Banner besar di beranda"],["avatar","Foto profil","Bulatan di pojok kanan atas"]].forEach(([k,t,d]) => {
@@ -353,6 +466,162 @@ function renderYou(root){
     root.append(lb, i);
   });
   root.appendChild(el("p","hint","Gambar tersimpan di browser ini saja. Tiap tempat punya gambar sendiri, jadi mengganti satu tidak mengubah yang lain."));
+}
+
+/* ---------- unggah lewat GitHub API ---------- */
+async function gh(path, opts){
+  opts = opts || {};
+  const r = await fetch("https://api.github.com"+path, Object.assign({}, opts, { headers: { "Accept":"application/vnd.github+json", "Authorization":"Bearer "+LS.get("gh_token"), "Content-Type":"application/json" } }));
+  if (!r.ok){ let m = ""; try{ m = (await r.json()).message; }catch(e){} throw new Error(r.status+(m?" – "+m:"")); }
+  return r.json();
+}
+const fileB64 = f => new Promise((res,rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1]); fr.onerror = () => rej(new Error("File tidak terbaca")); fr.readAsDataURL(f); });
+function resizeImg(file, max, type, q){
+  return new Promise((res,rej) => { const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => { const k = Math.min(1, max/Math.max(im.width,im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
+      const x = c.getContext("2d"); if (type==="image/jpeg"){ x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); } x.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? res(b) : rej(new Error("Gambar gagal diproses")), type, q); };
+    im.onerror = () => rej(new Error("Gambar tidak terbaca")); im.src = u; });
+}
+async function commitFiles(files, delPaths, delPrefix, msg, prog){
+  const R = "/repos/"+repoFull;
+  const head = (await gh(R+"/git/ref/heads/"+defBranch)).object.sha;
+  const com = await gh(R+"/git/commits/"+head), tree = []; let n = 0;
+  for (const f of files){ prog("Mengunggah "+(++n)+"/"+files.length+"…");
+    const b = await gh(R+"/git/blobs", { method:"POST", body:JSON.stringify({ content:f.b64, encoding:"base64" }) });
+    tree.push({ path:f.path, mode:"100644", type:"blob", sha:b.sha }); }
+  if (delPrefix || delPaths.length){
+    const full = await gh(R+"/git/trees/"+com.tree.sha+"?recursive=1");
+    full.tree.forEach(e => { if (e.type==="blob" && ((delPrefix && e.path.startsWith(delPrefix)) || delPaths.includes(e.path))) tree.push({ path:e.path, mode:"100644", type:"blob", sha:null }); });
+  }
+  prog("Menyimpan…");
+  const t = await gh(R+"/git/trees", { method:"POST", body:JSON.stringify({ base_tree:com.tree.sha, tree }) });
+  const c = await gh(R+"/git/commits", { method:"POST", body:JSON.stringify({ message:msg, tree:t.sha, parents:[head] }) });
+  await gh(R+"/git/refs/heads/"+defBranch, { method:"PATCH", body:JSON.stringify({ sha:c.sha }) });
+}
+async function unzip(f){
+  if (!window.JSZip) await new Promise((res,rej) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; sc.onload = res; sc.onerror = () => rej(new Error("Pembaca ZIP gagal dimuat (perlu internet)")); document.head.appendChild(sc); });
+  const z = await JSZip.loadAsync(f), out = [];
+  for (const [p,e] of Object.entries(z.files)){ if (!e.dir) out.push({ path:p, file:await e.async("blob") }); }
+  return out;
+}
+function normalizeFiles(list){
+  list = list.filter(x => !x.path.split("/").some(p => p.startsWith(".")) && !x.path.startsWith("__MACOSX/"));
+  if (!list.length) throw new Error("Tidak ada file yang bisa dipakai");
+  if (!list.some(x => x.path==="index.html")){
+    const first = list[0].path.split("/")[0];
+    if (list.every(x => x.path.includes("/") && x.path.split("/")[0]===first)) list = list.map(x => ({ path:x.path.split("/").slice(1).join("/"), file:x.file }));
+  }
+  if (!list.some(x => x.path==="index.html")){ const h = list.filter(x => /^[^\/]+\.html?$/i.test(x.path)); if (h.length===1) h[0].path = "index.html"; }
+  return list;
+}
+function slugUnique(name){
+  const b = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "app";
+  let id = b, i = 2; while (apps.some(a => a.id===id)) id = b+"-"+(i++); return id;
+}
+function newForm(a){
+  if (!a) return { id:null, name:"", author:CONFIG.author, desc:"", about:"", paid:false, price:"", emoji:"", iconFile:null, iconPrev:"", oldIcon:"", shots:[], origShots:[], appFiles:null };
+  const m = a.meta || {}, abs = u => /^https?:|^\//.test(u);
+  return { id:a.id, name:a.name, author:a.author, desc:m.description||"", about:m.about||"", paid:a.price!=="Gratis", price:a.price!=="Gratis"?a.price:"", emoji:a.icon||"",
+    iconFile:null, iconPrev:a.iconImage ? a.url+a.iconImage+"?v="+a.rev : "", oldIcon:a.iconImage||"",
+    shots:(a.shots||[]).map(n => ({ name:n, prev: abs(n) ? n : a.url+n+"?v="+a.rev })), origShots:(a.shots||[]).slice(), appFiles:null };
+}
+function ghSection(root){
+  const sec = el("div","sec"); sec.appendChild(el("h3","","Unggah aplikasi")); root.appendChild(sec);
+  if (!repoFull){ root.appendChild(el("p","hint","Fitur unggah aktif setelah alamat repositori terdeteksi.")); return; }
+  const st = el("p","status"); st.setAttribute("aria-live","polite");
+  if (!LS.get("gh_token")){
+    const ol = el("ol","steps");
+    ol.innerHTML = '<li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">halaman buat token GitHub</a>.</li><li>Isi nama bebas. Di <b>Repository access</b> pilih <b>Only select repositories</b>, lalu pilih <b>'+repoFull.split("/")[1]+'</b>.</li><li>Di <b>Permissions → Repository permissions</b>, ubah <b>Contents</b> menjadi <b>Read and write</b>.</li><li>Ketuk <b>Generate token</b>, salin, lalu tempel di bawah.</li>';
+    root.appendChild(ol);
+    const t = el("input","tok"); t.type = "password"; t.placeholder = "Tempel token di sini"; t.autocomplete = "off"; root.appendChild(t);
+    const hb = btn("Hubungkan","install",async () => { const v = t.value.trim(); if (!v) return; LS.set("gh_token", v);
+      try{ const r = await gh("/repos/"+repoFull); if (!r.permissions || !r.permissions.push) throw new Error("Token belum punya izin Contents: Read and write"); render(); }
+      catch(e){ LS.del("gh_token"); st.className = "status err"; st.textContent = "Gagal: "+e.message; } });
+    hb.style.marginTop = "12px"; root.append(hb, st);
+    root.appendChild(el("p","hint","Token disimpan di browser ini saja. Unggah hanya aplikasi buatan Anda sendiri, karena aplikasi di website ini berjalan di alamat yang sama dengan token."));
+    return;
+  }
+  root.appendChild(btn("+ Unggah aplikasi baru","install",() => { form = newForm(null); view = "form"; render(); window.scrollTo(0,0); }));
+  if (apps.length){
+    root.appendChild(el("h3","shead","Aplikasi saya"));
+    apps.forEach(a => { const r = el("div","mgr"), t = el("div","t"); t.append(el("b","",a.name), el("small","",a.price+" • "+a.kind)); r.append(ico(a), t);
+      if (a.dir) r.appendChild(btn("Edit","btn2",() => { form = newForm(a); view = "form"; render(); window.scrollTo(0,0); }));
+      r.appendChild(btn("Hapus","btn2 del",async () => {
+        if (!confirm('Hapus "'+a.name+'"? Tindakan ini tidak bisa dibatalkan.')) return;
+        try{ st.className = "status"; st.textContent = "Menghapus…";
+          await commitFiles([], a.dir ? [] : [CONFIG.folder+"/"+a.id], a.dir ? CONFIG.folder+"/"+a.id+"/" : "", "Hapus "+a.name, m => { st.textContent = m; });
+          try{ sessionStorage.removeItem("apps:"+repoFull); }catch(e){}
+          st.className = "status ok"; st.textContent = "Terhapus. Tunggu 1–2 menit, lalu muat ulang halaman."; }
+        catch(e){ st.className = "status err"; st.textContent = "Gagal: "+e.message; } }));
+      root.appendChild(r); });
+  }
+  root.appendChild(st);
+  root.appendChild(btn("Putus akun GitHub","btn2 g",() => { LS.del("gh_token"); render(); }));
+}
+function fld(label, node){ const d = el("div","fld"); d.append(el("label","",label), node); return d; }
+function inp(key, ph, multi){ const i = el(multi?"textarea":"input"); if (!multi) i.type = "text"; i.placeholder = ph; i.value = form[key]; i.oninput = () => { form[key] = i.value; }; return i; }
+function renderForm(root){
+  const bar = el("div","top"), bk = el("button","ib"); bk.innerHTML = I.back; bk.setAttribute("aria-label","Kembali");
+  bk.onclick = () => { view = "you"; form = null; render(); window.scrollTo(0,0); }; bar.append(bk, el("span","sp")); root.appendChild(bar);
+  root.appendChild(el("div","ptitle", form.id ? "Edit aplikasi" : "Unggah aplikasi"));
+  if (!LS.get("gh_token") || !repoFull){ root.appendChild(el("div","state","Hubungkan GitHub dulu di tab Anda.")); return; }
+  root.appendChild(fld("Nama aplikasi", inp("name","Contoh: Kalkulator")));
+  root.appendChild(fld("Pembuat", inp("author","Nama Anda")));
+  root.appendChild(fld("Deskripsi singkat", inp("desc","Satu kalimat singkat")));
+  root.appendChild(fld("Tentang aplikasi", inp("about","Penjelasan lengkap",true)));
+  const seg = el("div","seg"), pr = inp("price","Contoh: Rp 45.000"), gB = el("button","","Gratis"), bB = el("button","","Berbayar");
+  const upd = () => { gB.setAttribute("aria-pressed", !form.paid); bB.setAttribute("aria-pressed", form.paid); pr.style.display = form.paid ? "" : "none"; };
+  gB.type = "button"; bB.type = "button"; gB.onclick = () => { form.paid = false; upd(); }; bB.onclick = () => { form.paid = true; upd(); };
+  seg.append(gB, bB); pr.style.marginTop = "10px"; upd();
+  const pf = el("div"); pf.append(seg, pr); root.appendChild(fld("Harga", pf));
+  const ir = el("div","iconrow"), prev = el("div","iprev");
+  const setPrev = () => { prev.style.backgroundImage = form.iconPrev ? 'url("'+form.iconPrev+'")' : ""; prev.textContent = form.iconPrev ? "" : (form.emoji || (form.name||"?").charAt(0).toUpperCase()); };
+  const fi = el("input"); fi.type = "file"; fi.accept = "image/*"; fi.hidden = true;
+  fi.onchange = e => { const f = e.target.files[0]; if (f){ form.iconFile = f; form.iconPrev = URL.createObjectURL(f); setPrev(); } };
+  const em = inp("emoji","Emoji"); em.classList.add("emo"); em.oninput = () => { form.emoji = em.value; setPrev(); };
+  ir.append(prev, btn("Pilih gambar ikon","btn2 g",() => fi.click()), em, fi); setPrev(); root.appendChild(fld("Ikon (gambar atau emoji)", ir));
+  const sd = el("div","sted"), fs = el("input"); fs.type = "file"; fs.accept = "image/*"; fs.multiple = true; fs.hidden = true;
+  const drawS = () => { sd.textContent = "";
+    form.shots.forEach((s,i) => { const t = el("div","stth"); t.style.backgroundImage = 'url("'+s.prev+'")'; const x = el("button","","×"); x.type = "button"; x.setAttribute("aria-label","Hapus cuplikan"); x.onclick = () => { form.shots.splice(i,1); drawS(); }; t.appendChild(x); sd.appendChild(t); });
+    const ad = el("button","stadd","+"); ad.type = "button"; ad.setAttribute("aria-label","Tambah cuplikan"); ad.onclick = () => fs.click(); sd.appendChild(ad); };
+  fs.onchange = e => { [...e.target.files].forEach(f => form.shots.push({ file:f, prev:URL.createObjectURL(f) })); e.target.value = ""; drawS(); };
+  drawS(); root.append(fld("Screenshot", sd), fs);
+  const fl = el("div"), info = el("p","hint"), bt = el("div","acts");
+  const sum = () => { const L = form.appFiles; info.textContent = !L ? (form.id ? "Tidak diubah (file lama tetap dipakai)." : "Belum ada file dipilih.") : L.length+" file dipilih • index.html "+(L.some(x => x.path==="index.html") ? "✓" : "TIDAK ADA"); };
+  const picker = (label, attrs, handler) => { const i = el("input"); i.type = "file"; Object.assign(i, attrs); i.hidden = true;
+    i.onchange = async e => { info.textContent = "Membaca file…"; try{ await handler([...e.target.files]); }catch(er){ info.textContent = "Gagal: "+er.message; e.target.value = ""; return; } e.target.value = ""; sum(); };
+    const w = el("span"); w.append(btn(label,"btn2 g",() => i.click()), i); return w; };
+  bt.append(
+    picker("Pilih ZIP", { accept:".zip,application/zip" }, async f => { form.appFiles = normalizeFiles(await unzip(f[0])); }),
+    picker("Pilih file", { multiple:true }, async f => { form.appFiles = normalizeFiles(f.map(x => ({ path:x.name, file:x }))); }),
+    picker("Pilih folder", { webkitdirectory:true, multiple:true }, async f => { form.appFiles = normalizeFiles(f.map(x => ({ path:x.webkitRelativePath||x.name, file:x }))); }));
+  fl.append(bt, info); sum(); root.appendChild(fld("File aplikasi", fl));
+  const st = el("p","status"); st.setAttribute("aria-live","polite");
+  const err = m => { st.className = "status err"; st.textContent = m; };
+  const save = btn("Simpan & unggah","install",async () => {
+    st.className = "status"; const name = form.name.trim();
+    if (!name) return err("Isi nama aplikasi dulu.");
+    if (!form.id && !form.appFiles) return err("Pilih file aplikasi (ZIP, file HTML, atau folder).");
+    if (form.appFiles && !form.appFiles.some(x => x.path==="index.html")) return err("Di dalam aplikasi harus ada file index.html.");
+    save.disabled = true;
+    try{
+      const id = form.id || slugUnique(name), base = CONFIG.folder+"/"+id+"/", files = [], dels = [], prog = m => { st.textContent = m; };
+      prog("Menyiapkan file…");
+      if (form.appFiles) for (const x of form.appFiles) files.push({ path:base+x.path, b64:await fileB64(x.file) });
+      let iconImage = form.oldIcon;
+      if (form.iconFile){ files.push({ path:base+"icon.png", b64:await fileB64(await resizeImg(form.iconFile,256,"image/png")) }); iconImage = "icon.png"; }
+      const names = []; let k = 0;
+      for (const s of form.shots){ if (s.file){ const nm = "shot-"+Date.now()+"-"+(k++)+".jpg"; files.push({ path:base+nm, b64:await fileB64(await resizeImg(s.file,1080,"image/jpeg",.85)) }); names.push(nm); } else names.push(s.name); }
+      (form.origShots||[]).forEach(o => { if (!names.includes(o) && !/^https?:|^\//.test(o)) dels.push(base+o); });
+      const meta = { name, author:form.author.trim()||CONFIG.author, description:form.desc.trim(), about:form.about.trim(), price:form.paid ? (form.price.trim()||"Berbayar") : "Gratis", icon:form.emoji.trim(), iconImage, screenshots:names, rev:Date.now() };
+      files.push({ path:base+"app.json", b64:btoa(unescape(encodeURIComponent(JSON.stringify(meta,null,2)))) });
+      await commitFiles(files, dels, "", (form.id?"Perbarui ":"Tambah ")+name, prog);
+      try{ sessionStorage.removeItem("apps:"+repoFull); }catch(e){}
+      st.className = "status ok"; st.textContent = "Berhasil diunggah! Tunggu 1–2 menit sampai GitHub Pages selesai, lalu muat ulang halaman.";
+    }catch(er){ save.disabled = false; err("Gagal: "+er.message); }
+  });
+  save.style.marginTop = "8px"; root.append(save, st);
 }
 
 /* ---------- navigasi & penampil ---------- */
