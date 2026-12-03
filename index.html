@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#131314">
-<title>Aplikasi Mod</title>
+<title>Rak Aplikasi</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
 <style>
 :root{--bg:#131314;--ink:#e3e3e3;--muted:#c4c7c5;--chip:#1f2022;--line:#444746;--btn:#a8c7fa;--btnink:#062e6f;--pill:#0b57d0;--navpill:#004a77;--navink:#c2e7ff;--blue:#a8c7fa;--dim:.85;--blur:0px;color-scheme:dark}
@@ -199,7 +199,7 @@ button:disabled{opacity:.5;cursor:default}
 // ---- Pengaturan (biasanya TIDAK perlu diubah) ----
 // Diisi otomatis dari alamat GitHub Pages. Isi manual hanya jika memakai domain sendiri,
 // contoh: repo: "budi/aplikasi-saya"
-const CONFIG = { repo: "NoMore", folder: "apps", wallpaper: "wallpaper.jpg", author: "Modded" };
+const CONFIG = { repo: "", folder: "apps", wallpaper: "wallpaper.jpg", author: "Rak Aplikasi" };
 
 const $ = id => document.getElementById(id);
 const I = {
@@ -281,8 +281,8 @@ async function load(){
   apps = await Promise.all(items.map(async i => {
     const dir = i.type === "dir", html = /\.html?$/i.test(i.name);
     const m = dir ? await loadMeta(i.name) : {};
-    return { id:i.name, name:m.name||pretty(i.name), desc:m.description||(dir||html?"Aplikasi web":"Berkas"), about:m.about||m.description||"", author:m.author||CONFIG.author,
-      icon:m.icon||"", iconImage:m.iconImage||"", price:m.price||"Gratis", rev:m.rev||0, dir:dir, meta:m, shots:m.screenshots||[], kind:(dir||html)?"Aplikasi":"Berkas", size:dir?0:i.size,
+    return { id:i.name, name:m.name||pretty(i.name), desc:m.description||(m.download?"Aplikasi Android":(dir||html?"Aplikasi web":"Berkas")), about:m.about||m.description||"", author:m.author||CONFIG.author,
+      icon:m.icon||"", iconImage:m.iconImage||"", price:m.price||"Gratis", rev:m.rev||0, dir:dir, meta:m, download:m.download||"", shots:m.screenshots||[], kind:(dir||html)?"Aplikasi":"Berkas", size:dir?(m.size||0):i.size,
       url:`${CONFIG.folder}/${encodeURIComponent(i.name)}${dir?"/":""}` };
   }));
   apps.sort((a,b)=>a.name.localeCompare(b.name,"id"));
@@ -292,9 +292,10 @@ async function load(){
 
 /* ---------- helpers ---------- */
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text!==undefined) e.textContent = text; return e; }
+const typeLabel = a => a.download ? a.download.split(".").pop().toUpperCase() : (a.kind==="Aplikasi"?"Web":"Berkas");
 function ico(a){ const d = el("div","ico"); d.style.background = grad(a.name); if (a.iconImage){ const im = el("img"); im.alt = ""; im.src = a.url+a.iconImage+"?v="+a.rev; d.appendChild(im); } else d.textContent = a.icon || a.name.charAt(0).toUpperCase(); return d; }
 const goDetail = a => { location.hash = encodeURIComponent(a.id); };
-const runApp = a => { if (a.kind==="Berkas") window.open(a.url,"_blank","noopener"); else location.hash = encodeURIComponent(a.id)+"!run"; };
+const runApp = a => { if (a.download){ const l = document.createElement("a"); l.href = a.url+encodeURIComponent(a.download); l.download = a.download; document.body.appendChild(l); l.click(); l.remove(); } else if (a.kind==="Berkas") window.open(a.url,"_blank","noopener"); else location.hash = encodeURIComponent(a.id)+"!run"; };
 function btn(label, cls, fn){ const b = el("button", cls, label); b.type="button"; b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
 function topbar(){
   const t = el("div","top"); t.innerHTML = I.logo + '<span class="sp"></span>';
@@ -337,7 +338,7 @@ function renderHome(root){
   list.slice(0,5).forEach((a,i) => {
     const s = el("div","slide"), b = el("div","ban");
     if (i===0) b.style.backgroundImage = `url("${imgUrl("banner")}")`; else { b.style.background = grad(a.name); b.appendChild(el("div","big",a.icon||a.name.charAt(0).toUpperCase())); }
-    b.appendChild(el("p","", a.desc && a.desc!=="Aplikasi web" && a.desc!=="Berkas" ? a.desc : "Install "+a.name+" langsung di browser"));
+    b.appendChild(el("p","", a.desc && a.desc!=="Aplikasi web" && a.desc!=="Aplikasi Android" && a.desc!=="Berkas" ? a.desc : (a.download ? "Unduh dan pasang "+a.name : "Install "+a.name+" langsung di browser")));
     b.appendChild(el("span","badge", i===0 ? "Pilihan utama" : "Rekomendasi"));
     b.onclick = () => goDetail(a);
     const f = el("div","feat"); f.onclick = () => goDetail(a);
@@ -356,7 +357,7 @@ function renderHome(root){
   const s1 = el("div","sec"); s1.appendChild(el("h3","","Disarankan untuk Anda"));
   const mb = el("button","ib"); mb.innerHTML = I.more; mb.setAttribute("aria-label","Lainnya"); s1.appendChild(mb); root.appendChild(s1);
   const rail = el("div","rail");
-  list.forEach(a => { const t = el("button","tile"); t.type="button"; t.append(ico(a), el("b","",a.name), el("em","",a.kind==="Aplikasi"?"Web":"Berkas")); t.onclick = () => goDetail(a); rail.appendChild(t); });
+  list.forEach(a => { const t = el("button","tile"); t.type="button"; t.append(ico(a), el("b","",a.name), el("em","",typeLabel(a))); t.onclick = () => goDetail(a); rail.appendChild(t); });
   root.appendChild(rail);
 
   const s2 = el("div","sec"); s2.appendChild(el("h3","","Semua aplikasi"));
@@ -364,17 +365,17 @@ function renderHome(root){
   const rows = el("div","rows"); list.forEach(a=>rows.appendChild(row(a))); root.appendChild(rows);
 }
 function shotsEl(a){
-  if (a.kind !== "Aplikasi") return null;
+  if (a.kind !== "Aplikasi" || (a.download && !a.shots.length)) return null;
   const sh = el("div","shots");
   if (a.shots.length) a.shots.forEach(u => { const d = el("div","shot"), im = el("img"); im.loading="lazy"; im.alt="Cuplikan "+a.name; im.src = /^https?:/.test(u)||u.startsWith("/") ? u : a.url+u+"?v="+a.rev; d.appendChild(im); sh.appendChild(d); });
-  else { const d = el("div","shot"), f = el("iframe"); f.loading="lazy"; f.tabIndex=-1; f.title="Pratinjau "+a.name; f.src = a.url; d.appendChild(f); sh.appendChild(d); }
+  else if (!a.download) { const d = el("div","shot"), f = el("iframe"); f.loading="lazy"; f.tabIndex=-1; f.title="Pratinjau "+a.name; f.src = a.url; d.appendChild(f); sh.appendChild(d); }
   return sh;
 }
 function statEl(top, label, html){ const s = el("div","stat"), b = el("b"); if (html) b.innerHTML = top; else b.textContent = top; s.append(b, el("small","",label)); return s; }
 function srow(a){
   const r = el("div","srow"), m = el("div","main"); m.onclick = () => goDetail(a);
   const t = el("div","t"); t.append(el("b","",a.name), el("small","",a.author+" • "+a.kind));
-  const ch = el("div","mchips"); ch.appendChild(el("span","mchip",a.kind==="Aplikasi"?"Web":"Berkas")); if (a.size) ch.appendChild(el("span","mchip",fmt(a.size))); ch.appendChild(el("span","mchip",a.price)); t.appendChild(ch);
+  const ch = el("div","mchips"); ch.appendChild(el("span","mchip",typeLabel(a))); if (a.size) ch.appendChild(el("span","mchip",fmt(a.size))); ch.appendChild(el("span","mchip",a.price)); t.appendChild(ch);
   const cv = el("button","chev"); cv.innerHTML = I.chev; cv.setAttribute("aria-label","Detail singkat"); cv.setAttribute("aria-expanded","false");
   m.append(ico(a), t, cv); r.appendChild(m);
   let ex = null;
@@ -405,7 +406,7 @@ function renderSearch(root){
       const ic = ico(a); ic.style.cursor = "pointer"; ic.onclick = () => goDetail(a);
       h.append(ic, x, btn(a.kind==="Aplikasi"?"Install":"Unduh","go",()=>runApp(a))); fc.appendChild(h);
       const st = el("div","stats"); st.style.margin = "22px 0 18px";
-      st.append(statEl(a.kind==="Aplikasi"?"Web":"Berkas","Jenis"), statEl(a.price,"Harga"), a.size ? statEl(fmt(a.size),"Ukuran") : statEl("1 ketuk","Install"));
+      st.append(statEl(typeLabel(a),"Jenis"), statEl(a.price,"Harga"), a.size ? statEl(fmt(a.size),"Ukuran") : statEl("1 ketuk","Install"));
       fc.appendChild(st);
       const sh = shotsEl(a); if (sh) fc.appendChild(sh);
       fc.appendChild(el("p","fdesc", a.about || a.desc));
@@ -428,12 +429,12 @@ function renderDetail(root, a){
   root.appendChild(st);
 
   root.appendChild(btn(a.kind==="Aplikasi"?"Install":"Unduh","install",()=>runApp(a)));
-  const n = el("div","note"); n.innerHTML = I.info; n.appendChild(el("span","", a.kind==="Aplikasi" ? "Aplikasi ini berjalan langsung di browser Anda, tanpa instal." : "Berkas ini akan dibuka di tab baru.")); root.appendChild(n);
+  const n = el("div","note"); n.innerHTML = I.info; n.appendChild(el("span","", a.download ? "Ketuk Install untuk mengunduh berkas, lalu buka berkas itu untuk memasangnya. Android mungkin meminta izin memasang dari sumber ini." : (a.kind==="Aplikasi" ? "Aplikasi ini berjalan langsung di browser Anda, tanpa instal." : "Berkas ini akan dibuka di tab baru."))); root.appendChild(n);
 
-  if (a.kind === "Aplikasi"){
+  if (a.kind === "Aplikasi" && (!a.download || a.shots.length)){
     const sh = el("div","shots");
     if (a.shots.length) a.shots.forEach(u => { const d = el("div","shot"), im = el("img"); im.loading="lazy"; im.alt="Cuplikan "+a.name; im.src = /^https?:/.test(u)||u.startsWith("/") ? u : a.url+u+"?v="+a.rev; d.appendChild(im); sh.appendChild(d); });
-    else { const d = el("div","shot"), f = el("iframe"); f.loading="lazy"; f.tabIndex=-1; f.title="Pratinjau "+a.name; f.src = a.url; d.appendChild(f); sh.appendChild(d); }
+    else if (!a.download) { const d = el("div","shot"), f = el("iframe"); f.loading="lazy"; f.tabIndex=-1; f.title="Pratinjau "+a.name; f.src = a.url; d.appendChild(f); sh.appendChild(d); }
     root.appendChild(sh);
   }
   const s = el("div","sec"); s.appendChild(el("h3","","Tentang aplikasi ini")); const ar = el("span","circ"); ar.innerHTML = I.arrow; s.appendChild(ar); root.appendChild(s);
@@ -520,11 +521,11 @@ function slugUnique(name){
   let id = b, i = 2; while (apps.some(a => a.id===id)) id = b+"-"+(i++); return id;
 }
 function newForm(a){
-  if (!a) return { id:null, name:"", author:CONFIG.author, desc:"", about:"", paid:false, price:"", emoji:"", iconFile:null, iconPrev:"", oldIcon:"", shots:[], origShots:[], appFiles:null };
+  if (!a) return { id:null, name:"", author:CONFIG.author, desc:"", about:"", paid:false, price:"", emoji:"", iconFile:null, iconPrev:"", oldIcon:"", shots:[], origShots:[], appFiles:null, dlName:"", size:0 };
   const m = a.meta || {}, abs = u => /^https?:|^\//.test(u);
   return { id:a.id, name:a.name, author:a.author, desc:m.description||"", about:m.about||"", paid:a.price!=="Gratis", price:a.price!=="Gratis"?a.price:"", emoji:a.icon||"",
     iconFile:null, iconPrev:a.iconImage ? a.url+a.iconImage+"?v="+a.rev : "", oldIcon:a.iconImage||"",
-    shots:(a.shots||[]).map(n => ({ name:n, prev: abs(n) ? n : a.url+n+"?v="+a.rev })), origShots:(a.shots||[]).slice(), appFiles:null };
+    shots:(a.shots||[]).map(n => ({ name:n, prev: abs(n) ? n : a.url+n+"?v="+a.rev })), origShots:(a.shots||[]).slice(), appFiles:null, dlName:a.download||"", size:(m.size||0) };
 }
 function ghSection(root){
   const sec = el("div","sec"); sec.appendChild(el("h3","","Unggah aplikasi")); root.appendChild(sec);
@@ -588,33 +589,41 @@ function renderForm(root){
   fs.onchange = e => { [...e.target.files].forEach(f => form.shots.push({ file:f, prev:URL.createObjectURL(f) })); e.target.value = ""; drawS(); };
   drawS(); root.append(fld("Screenshot", sd), fs);
   const fl = el("div"), info = el("p","hint"), bt = el("div","acts");
-  const sum = () => { const L = form.appFiles; info.textContent = !L ? (form.id ? "Tidak diubah (file lama tetap dipakai)." : "Belum ada file dipilih.") : L.length+" file dipilih • index.html "+(L.some(x => x.path==="index.html") ? "✓" : "TIDAK ADA"); };
+  const sum = () => { const L = form.appFiles; info.textContent = !L ? (form.id ? "Tidak diubah (file lama tetap dipakai)." : "Belum ada file dipilih.") : L.some(x => x.path==="index.html") ? L.length+" file dipilih • aplikasi web ✓" : L.length===1 ? "Berkas unduhan: "+L[0].path+" ("+fmt(L[0].file.size)+")" : L.length+" file dipilih tapi tidak ada index.html. Pilih satu berkas (misalnya APK), atau aplikasi web yang punya index.html."; };
   const picker = (label, attrs, handler) => { const i = el("input"); i.type = "file"; Object.assign(i, attrs); i.hidden = true;
     i.onchange = async e => { info.textContent = "Membaca file…"; try{ await handler([...e.target.files]); }catch(er){ info.textContent = "Gagal: "+er.message; e.target.value = ""; return; } e.target.value = ""; sum(); };
     const w = el("span"); w.append(btn(label,"btn2 g",() => i.click()), i); return w; };
   bt.append(
-    picker("Pilih ZIP", { accept:".zip,application/zip" }, async f => { form.appFiles = normalizeFiles(await unzip(f[0])); }),
-    picker("Pilih file", { multiple:true }, async f => { form.appFiles = normalizeFiles(f.map(x => ({ path:x.name, file:x }))); }),
+    picker("Pilih ZIP", { accept:".zip,application/zip" }, async f => { let L = null; try{ L = normalizeFiles(await unzip(f[0])); }catch(e){} form.appFiles = (L && L.some(x => x.path==="index.html")) ? L : [{ path:f[0].name, file:f[0] }]; }),
+    picker("Pilih file / APK", { multiple:true }, async f => { form.appFiles = normalizeFiles(f.map(x => ({ path:x.name, file:x }))); }),
     picker("Pilih folder", { webkitdirectory:true, multiple:true }, async f => { form.appFiles = normalizeFiles(f.map(x => ({ path:x.webkitRelativePath||x.name, file:x }))); }));
-  fl.append(bt, info); sum(); root.appendChild(fld("File aplikasi", fl));
+  fl.append(bt, info, el("p","hint","Aplikasi web: pilih ZIP atau folder yang berisi index.html. Aplikasi Android: pilih file .apk (maks 50 MB), nanti pengguna mengunduhnya lewat tombol Install.")); sum(); root.appendChild(fld("File aplikasi", fl));
   const st = el("p","status"); st.setAttribute("aria-live","polite");
   const err = m => { st.className = "status err"; st.textContent = m; };
   const save = btn("Simpan & unggah","install",async () => {
     st.className = "status"; const name = form.name.trim();
     if (!name) return err("Isi nama aplikasi dulu.");
     if (!form.id && !form.appFiles) return err("Pilih file aplikasi (ZIP, file HTML, atau folder).");
-    if (form.appFiles && !form.appFiles.some(x => x.path==="index.html")) return err("Di dalam aplikasi harus ada file index.html.");
+    if (form.appFiles && !form.appFiles.some(x => x.path==="index.html")){
+      if (form.appFiles.length!==1) return err("Pilih satu berkas (misalnya APK), atau aplikasi web yang berisi index.html.");
+      if (form.appFiles[0].file.size > 50*1024*1024) return err("File terlalu besar. Maksimal 50 MB.");
+    }
     save.disabled = true;
     try{
       const id = form.id || slugUnique(name), base = CONFIG.folder+"/"+id+"/", files = [], dels = [], prog = m => { st.textContent = m; };
       prog("Menyiapkan file…");
-      if (form.appFiles) for (const x of form.appFiles) files.push({ path:base+x.path, b64:await fileB64(x.file) });
+      let download = form.dlName || "", size = form.size || 0;
+      if (form.appFiles){
+        if (form.appFiles.some(x => x.path==="index.html")){ download = ""; size = 0; for (const x of form.appFiles) files.push({ path:base+x.path, b64:await fileB64(x.file) }); }
+        else { const f0 = form.appFiles[0]; download = f0.path.split("/").pop().replace(/[^A-Za-z0-9._-]+/g,"-"); size = f0.file.size; files.push({ path:base+download, b64:await fileB64(f0.file) }); }
+      }
+      if (form.dlName && form.dlName !== download) dels.push(base+form.dlName);
       let iconImage = form.oldIcon;
       if (form.iconFile){ files.push({ path:base+"icon.png", b64:await fileB64(await resizeImg(form.iconFile,256,"image/png")) }); iconImage = "icon.png"; }
       const names = []; let k = 0;
       for (const s of form.shots){ if (s.file){ const nm = "shot-"+Date.now()+"-"+(k++)+".jpg"; files.push({ path:base+nm, b64:await fileB64(await resizeImg(s.file,1080,"image/jpeg",.85)) }); names.push(nm); } else names.push(s.name); }
       (form.origShots||[]).forEach(o => { if (!names.includes(o) && !/^https?:|^\//.test(o)) dels.push(base+o); });
-      const meta = { name, author:form.author.trim()||CONFIG.author, description:form.desc.trim(), about:form.about.trim(), price:form.paid ? (form.price.trim()||"Berbayar") : "Gratis", icon:form.emoji.trim(), iconImage, screenshots:names, rev:Date.now() };
+      const meta = { name, author:form.author.trim()||CONFIG.author, description:form.desc.trim(), about:form.about.trim(), price:form.paid ? (form.price.trim()||"Berbayar") : "Gratis", icon:form.emoji.trim(), iconImage, screenshots:names, download, size, rev:Date.now() };
       files.push({ path:base+"app.json", b64:btoa(unescape(encodeURIComponent(JSON.stringify(meta,null,2)))) });
       await commitFiles(files, dels, "", (form.id?"Perbarui ":"Tambah ")+name, prog);
       try{ sessionStorage.removeItem("apps:"+repoFull); }catch(e){}
@@ -628,7 +637,7 @@ function renderForm(root){
 function route(){
   const raw = decodeURIComponent(location.hash.slice(1)), [id, mode] = raw.split("!");
   curApp = id ? (apps.find(x=>x.id===id) || null) : null;
-  if (mode==="run" && curApp && curApp.kind==="Aplikasi"){
+  if (mode==="run" && curApp && curApp.kind==="Aplikasi" && !curApp.download){
     $("vt").textContent = curApp.name; $("newtab").href = curApp.url;
     if (!$("viewer").classList.contains("on")) $("frame").src = curApp.url;
     $("viewer").classList.add("on"); document.body.style.overflow = "hidden";
